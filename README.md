@@ -1,4 +1,4 @@
-# IP Experiment: preference falsification in groups
+# IP Experiment: pluralistic ignorance in groups
 
 A lab experiment written in **oTree 5** (Python) that studies **pluralistic ignorance**: when people publicly express an opinion they don't hold because of how they think the people around them will react. It was built together with a collaborator (see the commit history). An earlier experiment on the same question, from my master's thesis, is in [Ignorancia-Pluralista](https://github.com/JoseShota/Ignorancia-Pluralista).
 
