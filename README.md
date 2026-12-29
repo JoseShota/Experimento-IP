@@ -1,10 +1,10 @@
 # IP Experiment: pluralistic ignorance in groups
 
-A lab experiment written in **oTree 5** (Python) that studies **pluralistic ignorance**: when people publicly express an opinion they don't hold because of how they think the people around them will react. It was built together with a collaborator (see the commit history). An earlier experiment on the same question, from my master's thesis, is in [Ignorancia-Pluralista](https://github.com/JoseShota/Ignorancia-Pluralista).
+A lab experiment written in **oTree 5** (Python) that studies **pluralistic ignorance**: when people publicly express an opinion they don't hold because of how they think the people around them will react. It is a team project: [who did what](#who-did-what) is below. An earlier experiment on the same question, from my master's thesis, is in [Ignorancia-Pluralista](https://github.com/JoseShota/Ignorancia-Pluralista).
 
 ## Design
 
-Each session runs three apps in order: `personal_info` → `stage_1` → `stage_2` → `payment`.
+Each session runs four apps in order: `personal_info` → `stage_1` → `stage_2` → `payment`.
 
 **Stage 1: opinions under social pressure.** For each of 10 binary topics (plus a practice round), participants choose the opinion they would express to their group. They also report their willingness to lie (1–10) and a punishment threshold: the minimum number of opposite-opinion group members to punish (0–10).
 
@@ -16,6 +16,21 @@ Each session runs three apps in order: `personal_info` → `stage_1` → `stage_
 **Payment.** A final invisible app draws one paid scenario and resolves it against the real Stage 1 answers in the session: it samples a group of ten with the treatment's exact A/B split, applies costs and punishments, and pays a bonus for correct predictions. The amounts (cost, punishment, bonus) are session settings in `settings.py`.
 
 Topic order, treatment order and the left/right placement of the answers are randomized per participant.
+
+## Who did what
+
+I wrote every version up to August 2025. From September 2025 the experiment was developed by a team, and Lau Shang led the rewrite into the four separate apps that run today. I wrote about 44% of the code in those apps.
+
+| Part | Who wrote it |
+|---|---|
+| Versions up to August 2025: `survey_phase/`, `experiment_*_logic/`, `base_exp_phase_1/`, `actual_exp_phase_v2/` | José Miguel Bustamante |
+| `actual_exp_phase_1/` | José Miguel Bustamante (69%), cmayorgat44 and Lau Shang |
+| Stage 1 | Lau Shang (57%) and José Miguel Bustamante (43%, including most of the question page) |
+| Stage 2 | José Miguel Bustamante (64%, including almost all of its pages), Lau Shang (28%) and cmayorgat44 (8%) |
+| Payment | Lau Shang, with parts by cmayorgat44 |
+| Bot tests | Lau Shang and cmayorgat44 |
+
+The percentages are shares of lines in the `.py` and `.html` files, from `git blame -w -C -C`, which credits a copied line to the person who first wrote it.
 
 ## How to run it
 
